@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --font-script: "Great Vibes", cursive;
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Montserrat", sans-serif;
+  --font-hindi: "Noto Serif Devanagari", serif;
+
+  --color-cream: #f8f3eb;
+  --color-rosegold: #d4b0a5;
+  --color-rosegold-dark: #b68c80;
+  --color-ink: #4f433d;
+  --color-ink-soft: #7b6c63;
+  --color-gold: #c6a15b;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Continuous luxury ivory parchment canvas */
+.invite-shell {
+  width: 100%;
+  max-width: 440px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  position: relative;
+  overflow-x: hidden;
+  background-color: #f8f3eb;
+  background-image: radial-gradient(
+      rgba(212, 176, 165, 0.14) 1px,
+      transparent 1px
+    ),
+    radial-gradient(rgba(198, 161, 91, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+  box-shadow: 0 25px 60px rgba(79, 67, 61, 0.14);
+}
+
+.arch-card {
+  border-top-left-radius: 9999px;
+  border-top-right-radius: 9999px;
+  border-bottom-left-radius: 18px;
+  border-bottom-right-radius: 18px;
+}
+
+.no-scroll {
+  overflow: hidden;
+  height: 100dvh;
+}
