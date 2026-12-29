@@ -1,5 +1,12 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
+
+const ENTRANCE_ASSETS = {
+  doors: '/images/doors.webp',
+  curtains: '/images/curtains.webp',
+  medallion: '/images/medallion.webp',
+  courtyard: '/images/courtyard.webp',
+};
 
 export default function DoorIntro({ onStartOpen, onComplete }) {
   const containerRef = useRef(null);
@@ -10,10 +17,43 @@ export default function DoorIntro({ onStartOpen, onComplete }) {
   const rightCurtainRef = useRef(null);
   const leftShadowRef = useRef(null);
   const rightShadowRef = useRef(null);
+
+  const [assetsReady, setAssetsReady] = useState(false);
   const [hasTapped, setHasTapped] = useState(false);
 
+  // Preload all 4 entrance images before allowing the guest to tap
+  useEffect(() => {
+    let cancelled = false;
+
+    const preloadImage = (src) =>
+      new Promise((resolve) => {
+        const img = new Image();
+        img.src = src;
+        if (img.complete) {
+          resolve();
+        } else {
+          img.onload = resolve;
+          img.onerror = resolve;
+        }
+      });
+
+    const safetyTimer = setTimeout(() => {
+      if (!cancelled) setAssetsReady(true);
+    }, 6000);
+
+    Promise.all(Object.values(ENTRANCE_ASSETS).map(preloadImage)).then(() => {
+      clearTimeout(safetyTimer);
+      if (!cancelled) setAssetsReady(true);
+    });
+
+    return () => {
+      cancelled = true;
+      clearTimeout(safetyTimer);
+    };
+  }, []);
+
   const handleOpen = () => {
-    if (hasTapped) return;
+    if (!assetsReady || hasTapped) return;
     setHasTapped(true);
 
     onStartOpen();
@@ -124,21 +164,20 @@ export default function DoorIntro({ onStartOpen, onComplete }) {
       className="fixed inset-0 z-40 mx-auto flex h-[100dvh] w-full max-w-[440px] items-center justify-center overflow-hidden"
       style={{ perspective: '1400px' }}
     >
-      {/* LAYER 1: Two Unified Watercolor Silk Curtains (Left & Right) */}
+      {/* LAYER 1: Two Unified Watercolor Silk Curtains */}
       <div
         ref={leftCurtainRef}
         className="absolute inset-y-0 left-0 z-10 w-1/2 overflow-hidden bg-[#f5e4e1] will-change-transform"
         style={{
           transformOrigin: 'top left',
           transformStyle: 'preserve-3d',
-          backgroundImage: "url('/images/curtains.png')",
+          backgroundImage: `url('${ENTRANCE_ASSETS.curtains}')`,
           backgroundSize: '200% 100%',
           backgroundPosition: 'left center',
           backgroundRepeat: 'no-repeat',
           boxShadow: '10px 0 26px rgba(79, 67, 61, 0.22)',
         }}
       >
-        {/* Soft vertical fold shadow that deepens as the curtain gathers */}
         <div
           ref={leftShadowRef}
           className="pointer-events-none absolute inset-0 opacity-0"
@@ -155,7 +194,7 @@ export default function DoorIntro({ onStartOpen, onComplete }) {
         style={{
           transformOrigin: 'top right',
           transformStyle: 'preserve-3d',
-          backgroundImage: "url('/images/curtains.png')",
+          backgroundImage: `url('${ENTRANCE_ASSETS.curtains}')`,
           backgroundSize: '200% 100%',
           backgroundPosition: 'right center',
           backgroundRepeat: 'no-repeat',
@@ -172,14 +211,14 @@ export default function DoorIntro({ onStartOpen, onComplete }) {
         />
       </div>
 
-      {/* LAYER 2: Ivory & Rose-Gold Double Doors */}
+      {/* LAYER 2: Dusty Sage Double Doors */}
       <div
         ref={leftDoorRef}
-        className="absolute inset-y-0 left-0 z-20 w-1/2 bg-[#f8f3eb] shadow-2xl"
+        className="absolute inset-y-0 left-0 z-20 w-1/2 bg-[#9bb196] shadow-2xl"
         style={{
           transformOrigin: 'left center',
           transformStyle: 'preserve-3d',
-          backgroundImage: "url('/images/doors.png')",
+          backgroundImage: `url('${ENTRANCE_ASSETS.doors}')`,
           backgroundSize: '200% 100%',
           backgroundPosition: 'left center',
           backgroundRepeat: 'no-repeat',
@@ -188,11 +227,11 @@ export default function DoorIntro({ onStartOpen, onComplete }) {
 
       <div
         ref={rightDoorRef}
-        className="absolute inset-y-0 right-0 z-20 w-1/2 bg-[#f8f3eb] shadow-2xl"
+        className="absolute inset-y-0 right-0 z-20 w-1/2 bg-[#9bb196] shadow-2xl"
         style={{
           transformOrigin: 'right center',
           transformStyle: 'preserve-3d',
-          backgroundImage: "url('/images/doors.png')",
+          backgroundImage: `url('${ENTRANCE_ASSETS.doors}')`,
           backgroundSize: '200% 100%',
           backgroundPosition: 'right center',
           backgroundRepeat: 'no-repeat',
@@ -203,24 +242,22 @@ export default function DoorIntro({ onStartOpen, onComplete }) {
       <button
         ref={medallionRef}
         onClick={handleOpen}
+        disabled={!assetsReady}
         aria-label="Tap to open wedding invitation"
-        className="group relative z-30 flex h-52 w-52 cursor-pointer flex-col items-center justify-center bg-transparent transition-transform duration-300 hover:scale-105 active:scale-95"
+        className="group relative z-30 flex h-52 w-52 cursor-pointer flex-col items-center justify-center bg-transparent transition-transform duration-300 hover:scale-105 active:scale-95 disabled:cursor-wait"
       >
-        {/* Hand-painted Baroque Gold & Rose Frame */}
         <img
-          src="/images/medallion.png"
+          src={ENTRANCE_ASSETS.medallion}
           alt=""
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 h-full w-full object-contain drop-shadow-[0_14px_26px_rgba(45,42,38,0.34)]"
         />
 
-        {/* Crisp Centered Typography & Ornamental Flourishes */}
         <div className="relative z-10 flex flex-col items-center justify-center px-6 text-center">
           <span className="font-script text-[42px] leading-none text-[#8f6a3e] drop-shadow-[0_1px_1px_rgba(255,250,240,0.9)]">
             L<span className="mx-0.5 font-serif text-2xl italic">&amp;</span>C
           </span>
 
-          {/* Delicate Gold Scroll Flourish */}
           <svg
             viewBox="0 0 80 14"
             className="my-1.5 w-14 text-[#b08956]"
@@ -240,7 +277,6 @@ export default function DoorIntro({ onStartOpen, onComplete }) {
             Tap to Open
           </span>
 
-          {/* Small Bottom Accent Flourish */}
           <svg
             viewBox="0 0 40 10"
             className="mt-1 w-7 text-[#b08956]"
@@ -256,6 +292,20 @@ export default function DoorIntro({ onStartOpen, onComplete }) {
           </svg>
         </div>
       </button>
+
+      {/* LAYER 4: Soft Ivory Loader Curtain (fades out once doors & curtains are ready) */}
+      <div
+        className={`pointer-events-none absolute inset-0 z-40 flex flex-col items-center justify-center bg-[#f8f3eb] transition-opacity duration-500 ${
+          assetsReady ? 'opacity-0' : 'opacity-100'
+        }`}
+      >
+        <span className="animate-pulse font-script text-5xl text-[#8f6a3e]">
+          L &amp; C
+        </span>
+        <span className="mt-3 font-sans text-[10px] font-semibold tracking-[0.26em] text-[#7a6b5d] uppercase">
+          Preparing Invitation...
+        </span>
+      </div>
     </div>
   );
 }
