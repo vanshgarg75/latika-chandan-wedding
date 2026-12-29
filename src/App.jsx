@@ -93,7 +93,7 @@ export default function App() {
       <audio
         ref={audioRef}
         src={weddingData.audioPath}
-        preload="auto"
+        preload="metadata"
         onEnded={() => {
           if (audioRef.current) {
             audioRef.current.currentTime = 33;
@@ -120,7 +120,7 @@ export default function App() {
           <div
             ref={heroBgRef}
             className="pointer-events-none absolute inset-0 bg-[#fbf5f2] bg-cover bg-center"
-            style={{ backgroundImage: "url('/images/courtyard.png')" }}
+            style={{ backgroundImage: "url('/images/courtyard.webp')" }}
           />
           {/* Seamless bottom fade from courtyard into the ivory parchment canvas */}
           <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-32 bg-gradient-to-b from-transparent via-[#f8f3eb]/75 to-[#f8f3eb]" />
