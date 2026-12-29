@@ -72,11 +72,13 @@ function CeremonyCard({ ceremony }) {
         <div className="ceremony-icon mx-auto flex h-28 w-28 items-center justify-center">
           {!imgError ? (
             <img
-              src={ceremony.icon}
-              alt={ceremony.title}
-              onError={() => setImgError(true)}
-              className="h-28 w-28 object-contain drop-shadow-[0_8px_14px_rgba(110,85,70,0.16)]"
-            />
+  src={ceremony.icon}
+  alt={ceremony.title}
+  loading="lazy"
+  decoding="async"
+  onError={() => setImgError(true)}
+  className="h-28 w-28 object-contain mix-blend-multiply drop-shadow-[0_8px_14px_rgba(110,85,70,0.16)]"
+/>
           ) : (
             <span className="text-5xl" role="img" aria-label={ceremony.title}>
               {fallbackSymbols[ceremony.id] || '✨'}
