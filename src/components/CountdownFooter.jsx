@@ -160,7 +160,7 @@ export default function CountdownFooter() {
         <div
           className="absolute inset-0 bg-cover bg-bottom"
           style={{
-            backgroundImage: "url('/images/courtyard.png')",
+            backgroundImage: "url('/images/courtyard.webp')",
             maskImage:
               'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 22%, black 44%, black 100%)',
             WebkitMaskImage:
@@ -197,7 +197,7 @@ export default function CountdownFooter() {
               <div
                 className="footer-butterfly-wing h-full w-full bg-no-repeat opacity-95 mix-blend-multiply drop-shadow-[0_3px_6px_rgba(120,90,80,0.18)]"
                 style={{
-                  backgroundImage: "url('/images/butterflies.png')",
+                  backgroundImage: "url('/images/butterflies.webp')",
                   backgroundSize: '200% 200%',
                   backgroundPosition: b.bgPos,
                 }}
