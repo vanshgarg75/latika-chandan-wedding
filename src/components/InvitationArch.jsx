@@ -103,8 +103,8 @@ export default function InvitationArch() {
           S/O {weddingData.parents.groomParents}
         </p>
 
-        {/* Delicate Floral Center Divider (like in the reel) */}
-        <div className="arch-reveal my-6 flex items-center justify-center gap-2">
+        {/* Delicate Floral Closing Ornament */}
+        <div className="arch-reveal mt-6 mb-1 flex items-center justify-center gap-2">
           <span className="h-[1px] flex-1 bg-[#d9b7ac]/70" />
           <img
             src="/images/rose-crest.png"
@@ -114,18 +114,6 @@ export default function InvitationArch() {
           />
           <span className="h-[1px] flex-1 bg-[#d9b7ac]/70" />
         </div>
-
-        {/* Wedding Date & Venue */}
-        <p className="arch-reveal font-serif text-lg font-medium text-[#4f433d]">
-          {weddingData.displayDate.weekday}, {weddingData.displayDate.day}{' '}
-          {weddingData.displayDate.month} {weddingData.displayDate.year}
-        </p>
-        <p className="arch-reveal mt-1 font-sans text-[10px] tracking-[0.22em] text-[#9b8579] uppercase">
-          4:00 PM Onwards
-        </p>
-        <p className="arch-reveal mt-2 font-serif text-base italic text-[#6e5f57]">
-          Heavens Wood Resort
-        </p>
       </OrnateArchCard>
     </section>
   );
