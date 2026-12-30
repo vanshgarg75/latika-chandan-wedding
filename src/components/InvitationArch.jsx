@@ -99,21 +99,9 @@ export default function InvitationArch() {
         <h2 className="arch-reveal font-script text-5xl text-[#4f433d]">
           {weddingData.couple.groom}
         </h2>
-        <p className="arch-reveal mt-1 font-serif text-xs tracking-wide text-[#7b6c63]">
+                <p className="arch-reveal mt-1 pb-2 font-serif text-xs tracking-wide text-[#7b6c63]">
           S/O {weddingData.parents.groomParents}
         </p>
-
-        {/* Delicate Floral Closing Ornament */}
-        <div className="arch-reveal mt-6 mb-1 flex items-center justify-center gap-2">
-          <span className="h-[1px] flex-1 bg-[#d9b7ac]/70" />
-          <img
-            src="/images/rose-crest.png"
-            alt=""
-            aria-hidden="true"
-            className="w-16 opacity-90"
-          />
-          <span className="h-[1px] flex-1 bg-[#d9b7ac]/70" />
-        </div>
       </OrnateArchCard>
     </section>
   );
