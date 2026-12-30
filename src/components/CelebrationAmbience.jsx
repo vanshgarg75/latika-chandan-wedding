@@ -139,7 +139,7 @@ export default function CelebrationAmbience() {
           <div
             className="watercolor-butterfly h-full w-full bg-no-repeat opacity-95 mix-blend-multiply drop-shadow-[0_3px_5px_rgba(120,90,80,0.18)]"
             style={{
-              backgroundImage: "url('/images/butterflies.png')",
+              backgroundImage: "url('/images/butterflies.webp')",
               backgroundSize: '200% 200%',
               backgroundPosition: b.bgPos,
             }}
